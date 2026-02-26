@@ -261,13 +261,11 @@ appointment-booking/
 
 ## 👤 Author
 
-Your Name
+CHALLA SREEVARSHINI
 - GitHub: [@CSVarshini2967](https://github.com/CSVarshini2967)
 - LinkedIn: [challasreevarshini2967](https://www.linkedin.com/in/challasreevarshini2967)
 
-
-
-**Note**: This is a portfolio project demonstrating backend development skills including REST API design, database management, authentication, and business logic implementation.
 ```
 
----
+
+
