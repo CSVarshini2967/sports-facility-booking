@@ -1,0 +1,97 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Manage Sports
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Manage Sports</h2>
+
+        <button
+            class="btn btn-success"
+            data-bs-toggle="modal"
+            data-bs-target="#sportModal">
+
+            + Add Sport
+
+        </button>
+
+    </div>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th width="220">Actions</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="sportsTable"></tbody>
+
+    </table>
+
+</div>
+
+<!-- Modal -->
+
+<div class="modal fade" id="sportModal">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title" id="modalTitle">Add Sport</h5>
+
+<button class="btn-close"
+data-bs-dismiss="modal"></button>
+
+</div>
+
+<div class="modal-body">
+
+<input
+id="sportName"
+class="form-control mb-3"
+placeholder="Sport Name">
+
+<textarea
+id="sportDescription"
+class="form-control"
+placeholder="Description"></textarea>
+
+</div>
+
+<div class="modal-footer">
+
+<button
+id="saveBtn"
+class="btn btn-primary"
+onclick="saveSport()">
+
+Save
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="/static/js/admin_sports.js"></script>
+
+{% endblock %}

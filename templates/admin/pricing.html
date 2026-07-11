@@ -1,0 +1,122 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Pricing Rules
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-4">
+
+        <h2>Pricing Rules</h2>
+
+        <button
+            class="btn btn-success"
+            data-bs-toggle="modal"
+            data-bs-target="#pricingModal">
+
+            Add Rule
+
+        </button>
+
+    </div>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>ID</th>
+                <th>Sport</th>
+                <th>Day</th>
+                <th>Time Type</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Price / Hour</th>
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="pricingTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<div class="modal fade" id="pricingModal">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 id="modalTitle">Add Pricing Rule</h5>
+
+            </div>
+
+            <div class="modal-body">
+
+                <select id="sportSelect" class="form-control mb-3"></select>
+
+                <select id="dayType" class="form-control mb-3">
+
+                    <option value="weekday">Weekday</option>
+                    <option value="weekend">Weekend</option>
+
+                </select>
+
+                <select id="timeType" class="form-control mb-3">
+
+                    <option value="peak">Peak</option>
+                    <option value="off_peak">Off Peak</option>
+
+                </select>
+
+                <input
+                    type="time"
+                    id="startTime"
+                    class="form-control mb-3">
+
+                <input
+                    type="time"
+                    id="endTime"
+                    class="form-control mb-3">
+
+                <input
+                    type="number"
+                    id="price"
+                    class="form-control"
+                    placeholder="Price Per Hour">
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-primary"
+                    id="saveBtn"
+                    onclick="saveRule()">
+
+                    Save
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="/static/js/admin_pricing.js"></script>
+
+{% endblock %}

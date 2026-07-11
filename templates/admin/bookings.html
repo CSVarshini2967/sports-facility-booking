@@ -1,0 +1,45 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+All Bookings
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>All Bookings</h2>
+    </div>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>ID</th>
+                <th>User ID</th>
+                <th>Facility ID</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Players</th>
+                <th>Status</th>
+                <th>Price</th>
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="bookingsTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="/static/js/admin_bookings.js"></script>
+
+{% endblock %}

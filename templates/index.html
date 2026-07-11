@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<div class="hero text-center">
+
+    <h1>Sports Facility Booking System</h1>
+
+    <p class="lead mt-3">
+        Book football, cricket, badminton and more with just a few clicks.
+    </p>
+
+    <div class="mt-4 guest-only">
+
+    <a href="/login" class="btn btn-primary btn-lg me-2">
+        Login
+    </a>
+
+    <a href="/register" class="btn btn-outline-primary btn-lg">
+        Register
+    </a>
+
+</div>
+
+<div class="mt-4 user-only d-none">
+
+    <a href="/dashboard" class="btn btn-success btn-lg">
+        Go to Dashboard
+    </a>
+
+</div>
+
+</div>
+
+<hr class="my-5">
+
+<h2 class="text-center mb-4">Available Sports</h2>
+
+<div class="row">
+
+    <div class="col-md-3 mb-4">
+        <div class="card text-center p-3">
+            <h4>⚽</h4>
+            <h5>Football</h5>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card text-center p-3">
+            <h4>🏀</h4>
+            <h5>Basketball</h5>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card text-center p-3">
+            <h4>🏸</h4>
+            <h5>Badminton</h5>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card text-center p-3">
+            <h4>🏏</h4>
+            <h5>Cricket</h5>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

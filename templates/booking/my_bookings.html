@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Bookings
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+                My Bookings
+            </h2>
+
+            <p class="text-muted mb-0">
+                View and manage all your booked sports facilities.
+            </p>
+
+        </div>
+
+        <a href="/sports-page" class="btn btn-primary">
+            Book New Facility
+        </a>
+
+    </div>
+
+    <div id="bookingContainer" class="row g-4">
+
+        <!-- Booking cards will be inserted here by JavaScript -->
+
+    </div>
+
+</div>
+
+<script src="/static/js/my_bookings.js"></script>
+
+{% endblock %}
