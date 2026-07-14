@@ -1,7 +1,13 @@
 const params = new URLSearchParams(window.location.search);
 const sportId = params.get("sport_id");
 
-fetch(`/facilities?sport_id=${sportId}`)
+let url = "/facilities";
+
+if (sportId) {
+    url = `/facilities?sport_id=${sportId}`;
+}
+
+fetch(url)
 .then(response => response.json())
 .then(facilities => {
 
@@ -11,17 +17,15 @@ fetch(`/facilities?sport_id=${sportId}`)
 
         container.innerHTML = `
             <div class="alert alert-warning">
-                No facilities available for this sport.
+                No facilities available.
             </div>
         `;
-
         return;
     }
 
     facilities.forEach(facility => {
 
         container.innerHTML += `
-
         <div class="col-md-4 mb-4">
 
             <div class="card shadow h-100">
@@ -32,14 +36,10 @@ fetch(`/facilities?sport_id=${sportId}`)
 
                     <p>${facility.description || "No description available."}</p>
 
-                    <p>
-                        <strong>Capacity:</strong>
-                        ${facility.capacity} players
-                    </p>
+                    <p><strong>Capacity:</strong> ${facility.capacity} players</p>
 
-                    <button
-                        class="btn btn-success"
-                        onclick="bookFacility(${facility.id})">
+                    <button class="btn btn-success"
+                            onclick="bookFacility(${facility.id})">
 
                         Book Now
 
@@ -50,7 +50,6 @@ fetch(`/facilities?sport_id=${sportId}`)
             </div>
 
         </div>
-
         `;
 
     });
@@ -58,7 +57,5 @@ fetch(`/facilities?sport_id=${sportId}`)
 });
 
 function bookFacility(id) {
-
     window.location.href = `/booking-page?facility_id=${id}`;
-
 }

@@ -1,6 +1,6 @@
 const params = new URLSearchParams(window.location.search);
 const facilityId = params.get("facility_id");
-
+console.log("BOOKING JS LOADED");
 document.getElementById("bookingForm").addEventListener("submit", async (e) => {
 
     e.preventDefault();
@@ -42,7 +42,7 @@ document.getElementById("bookingForm").addEventListener("submit", async (e) => {
 
         alert("Booking Successful!");
 
-        window.location.href="/my-bookings";
+        window.location.href="/bookings-page";
 
     }else{
 
